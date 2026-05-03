@@ -1,5 +1,9 @@
-# Dataset (download separately)
-data/
+# ── Dataset (managed by DVC — never commit raw images) ──────────────────────
+# The actual image folders are ignored here AND by data/.gitignore (created by DVC).
+# Only data/chest_xray.dvc (the pointer file) should ever be committed.
+data/chest_xray/
+data/*.zip
+data/*.tar.gz
 
 # Saved models (commit selectively)
 models/*.keras

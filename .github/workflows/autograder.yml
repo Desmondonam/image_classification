@@ -1,5 +1,11 @@
 name: Autograder
 
+# Triggered on every push so students get immediate feedback.
+# NOTE: The autograder does NOT run `dvc pull` because:
+#   1. All tests use synthetic/mock data — no real X-ray images are needed.
+#   2. CI runners do not have Google Drive credentials.
+# Students must verify dataset integrity locally with `dvc status`.
+
 on:
   push:
     branches: ["**"]
@@ -29,6 +35,9 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: Create results directory
+        run: mkdir -p results
 
       # ── Phase 1 ────────────────────────────────────────────────────────
       - name: "Phase 1 — Baseline MLP"
